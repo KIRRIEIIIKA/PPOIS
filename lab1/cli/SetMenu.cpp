@@ -14,13 +14,13 @@ struct Operation {
   const char* name;
   const char* symbol;
   CantorSet (*binary)(CantorSet, const CantorSet&);
-  CantorSet& (CantorSet::*compound)(const CantorSet&);
+  void (*compound)(CantorSet&, const CantorSet&);
 };
 
 const std::array<Operation, 3> kOperations = {{
-    {"объединение", "+", [](CantorSet l, const CantorSet& r) { return l + r; }, &CantorSet::operator+=},
-    {"пересечение", "*", [](CantorSet l, const CantorSet& r) { return l * r; }, &CantorSet::operator*=},
-    {"разность", "-", [](CantorSet l, const CantorSet& r) { return l - r; }, &CantorSet::operator-=},
+    {"объединение", "+", [](CantorSet l, const CantorSet& r) { return l + r; }, [](CantorSet& l, const CantorSet& r) { l += r; }},
+    {"пересечение", "*", [](CantorSet l, const CantorSet& r) { return l * r; }, [](CantorSet& l, const CantorSet& r) { l *= r; }},
+    {"разность", "-", [](CantorSet l, const CantorSet& r) { return l - r; }, [](CantorSet& l, const CantorSet& r) { l -= r; }},
 }};
 
 class SetSession {
@@ -60,7 +60,7 @@ class SetSession {
       const std::string symbol = op.symbol;
       items.push_back({std::string("A ") + symbol + " B (" + op.name + ")",
                        [this, &op] { out_ << "результат = " << op.binary(a_, b_) << '\n'; }});
-      items.push_back({"A " + symbol + "= B", [this, &op] { (a_.*op.compound)(b_); out_ << "A = " << a_ << '\n'; }});
+      items.push_back({"A " + symbol + "= B", [this, &op] { op.compound(a_, b_); out_ << "A = " << a_ << '\n'; }});
     }
   }
 

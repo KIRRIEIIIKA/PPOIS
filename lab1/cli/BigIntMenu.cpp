@@ -13,7 +13,7 @@ namespace {
 struct Operation {
   const char* symbol;
   BigInt (*binary)(const BigInt&, const BigInt&);
-  BigInt& (BigInt::*compound)(const BigInt&);
+  void (*compound)(BigInt&, const BigInt&);
 };
 
 struct Comparison {
@@ -22,10 +22,10 @@ struct Comparison {
 };
 
 const std::array<Operation, 4> kOperations = {{
-    {"+", [](const BigInt& l, const BigInt& r) { return l + r; }, &BigInt::operator+=},
-    {"-", [](const BigInt& l, const BigInt& r) { return l - r; }, &BigInt::operator-=},
-    {"*", [](const BigInt& l, const BigInt& r) { return l * r; }, &BigInt::operator*=},
-    {"/", [](const BigInt& l, const BigInt& r) { return l / r; }, &BigInt::operator/=},
+    {"+", [](const BigInt& l, const BigInt& r) { return l + r; }, [](BigInt& l, const BigInt& r) { l += r; }},
+    {"-", [](const BigInt& l, const BigInt& r) { return l - r; }, [](BigInt& l, const BigInt& r) { l -= r; }},
+    {"*", [](const BigInt& l, const BigInt& r) { return l * r; }, [](BigInt& l, const BigInt& r) { l *= r; }},
+    {"/", [](const BigInt& l, const BigInt& r) { return l / r; }, [](BigInt& l, const BigInt& r) { l /= r; }},
 }};
 
 const std::array<Comparison, 6> kComparisons = {{
@@ -61,8 +61,8 @@ class BigIntSession {
       const std::string symbol = op.symbol;
       items.push_back({"A " + symbol + " B", [this, &op] { show("результат", op.binary(a_, b_)); }});
       items.push_back({"A " + symbol + " n (обычное целое)", [this, &op] { show("результат", op.binary(a_, readInteger())); }});
-      items.push_back({"A " + symbol + "= B", [this, &op] { (a_.*op.compound)(b_); show("A", a_); }});
-      items.push_back({"A " + symbol + "= n (обычное целое)", [this, &op] { (a_.*op.compound)(readInteger()); show("A", a_); }});
+      items.push_back({"A " + symbol + "= B", [this, &op] { op.compound(a_, b_); show("A", a_); }});
+      items.push_back({"A " + symbol + "= n (обычное целое)", [this, &op] { op.compound(a_, readInteger()); show("A", a_); }});
     }
   }
 

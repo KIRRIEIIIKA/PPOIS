@@ -1,0 +1,15 @@
+# Сборка и артефакты
+build/
+cmake-build-*/
+dist/
+docs/
+*.o
+*.a
+*.exe
+*.gcda
+*.gcno
+# IDE
+.vscode/
+.idea/
+.vs/
+*.user

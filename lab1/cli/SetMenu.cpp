@@ -13,16 +13,15 @@ namespace {
 struct Operation {
   const char* name;
   const char* symbol;
-  CantorSet (*binary)(CantorSet, const CantorSet&);
+  CantorSet (*binary)(const CantorSet&, const CantorSet&);
   void (*compound)(CantorSet&, const CantorSet&);
 };
 
 const std::array<Operation, 3> kOperations = {{
-    {"объединение", "+", [](CantorSet l, const CantorSet& r) { return l + r; }, [](CantorSet& l, const CantorSet& r) { l += r; }},
-    {"пересечение", "*", [](CantorSet l, const CantorSet& r) { return l * r; }, [](CantorSet& l, const CantorSet& r) { l *= r; }},
-    {"разность", "-", [](CantorSet l, const CantorSet& r) { return l - r; }, [](CantorSet& l, const CantorSet& r) { l -= r; }},
+    {"объединение", "+", [](const CantorSet& l, const CantorSet& r) { return l + r; }, [](CantorSet& l, const CantorSet& r) { l += r; }},
+    {"пересечение", "*", [](const CantorSet& l, const CantorSet& r) { return l * r; }, [](CantorSet& l, const CantorSet& r) { l *= r; }},
+    {"разность", "-", [](const CantorSet& l, const CantorSet& r) { return l - r; }, [](CantorSet& l, const CantorSet& r) { l -= r; }},
 }};
-
 class SetSession {
  public:
   SetSession(std::istream& in, std::ostream& out) : in_(in), out_(out) {}

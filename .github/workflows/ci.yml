@@ -23,7 +23,7 @@ jobs:
       - name: Тесты
         run: ctest --test-dir build --output-on-failure
       - name: Покрытие (не менее 90%)
-        run: gcovr -r lab1 --filter 'src/' --filter 'cli/' --exclude-throw-branches --fail-under-line 90 build
+        run: gcovr -r lab1 --filter 'lab1/src/' --filter 'lab1/cli/' --exclude-throw-branches --fail-under-line 90 build
       - name: Статический анализ
         run: cppcheck --enable=warning,performance,portability --error-exitcode=1 -I lab1/include -I lab1/cli lab1/src lab1/cli lab1/app
       - name: Документация Doxygen

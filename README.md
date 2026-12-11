@@ -15,7 +15,7 @@
 cmake -S lab1 -B build -DENABLE_COVERAGE=ON
 cmake --build build
 ctest --test-dir build --output-on-failure
-gcovr -r lab1 --filter 'src/' --filter 'cli/' build
+gcovr -r lab1 --filter 'lab1/src/' --filter 'lab1/cli/' build
 cd lab1 && doxygen Doxyfile      # HTML-документация появится в docs/html
 ./build/lab1                     # консольное меню
 ```

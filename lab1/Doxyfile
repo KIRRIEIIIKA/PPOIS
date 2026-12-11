@@ -1,0 +1,13 @@
+PROJECT_NAME           = "Лабораторная работа 1: BigInt и CantorSet"
+OUTPUT_LANGUAGE        = Russian
+INPUT_ENCODING         = UTF-8
+INPUT                  = include cli
+FILE_PATTERNS          = *.h
+RECURSIVE              = YES
+OUTPUT_DIRECTORY       = ../docs
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+WARN_IF_UNDOCUMENTED   = YES
+QUIET                  = YES
